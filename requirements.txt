@@ -1,0 +1,11 @@
+# South Park Clip Splitter - Requirements
+#
+# This tool uses only Python standard library modules.
+# However, it requires FFmpeg to be installed on your system.
+#
+# Install FFmpeg:
+#   - macOS: brew install ffmpeg
+#   - Ubuntu/Debian: sudo apt install ffmpeg
+#   - Windows: Download from https://ffmpeg.org/download.html
+#
+# Python version: 3.10+
