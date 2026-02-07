@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Your Journey — Your Brand</title>
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --dark: #0F172A;
+      --dark-light: #1E293B;
+      --text: #334155;
+      --text-light: #64748B;
+      --white: #FFFFFF;
+      --off-white: #F8FAFC;
+      --border: #E2E8F0;
+      --accent: #10B981;
+      --warning: #F59E0B;
+      --radius: 12px;
+      --max-width: 800px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ========== UTILITY ========== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .text-center { text-align: center; }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 18px 48px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.35);
+    }
+
+    .section-spacing {
+      padding: 80px 0;
+    }
+
+    /* ========== ANNOUNCEMENT BAR ========== */
+    .announcement-bar {
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .announcement-bar span {
+      color: var(--warning);
+    }
+
+    /* ========== NAVIGATION ========== */
+    .nav {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo em {
+      color: var(--primary);
+      font-style: normal;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-hover);
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    /* ========== VIDEO SECTION ========== */
+    .video-section {
+      padding: 0 0 40px;
+    }
+
+    .video-wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      position: relative;
+      background: var(--dark);
+    }
+
+    .video-wrapper .video-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--white);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .play-button {
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+      animation: pulse-ring 2s ease infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+      70% { box-shadow: 0 0 0 20px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+
+    .play-button svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--white);
+      margin-left: 4px;
+    }
+
+    .video-placeholder p {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    /* Embed container for actual video */
+    .video-embed {
+      width: 100%;
+      aspect-ratio: 16/9;
+    }
+
+    .video-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ========== CTA BELOW VIDEO ========== */
+    .cta-below-video {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .cta-below-video .btn-primary {
+      font-size: 20px;
+      padding: 20px 56px;
+    }
+
+    .cta-subtext {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .cta-subtext svg {
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    /* ========== SOCIAL PROOF BAR ========== */
+    .social-proof-bar {
+      background: var(--off-white);
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proof-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .proof-stat {
+      text-align: center;
+    }
+
+    .proof-stat .number {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .proof-stat .label {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* ========== BENEFITS SECTION ========== */
+    .benefits {
+      padding: 80px 0;
+    }
+
+    .benefits h2 {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .benefits .section-sub {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 17px;
+      margin-bottom: 48px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+
+    .benefit-card {
+      text-align: center;
+      padding: 32px 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .benefit-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 30px rgba(79, 70, 229, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .benefit-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(79, 70, 229, 0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 28px;
+    }
+
+    .benefit-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .benefit-card p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ========== WHAT YOU GET SECTION ========== */
+    .what-you-get {
+      background: var(--dark);
+      color: var(--white);
+      padding: 80px 0;
+    }
+
+    .what-you-get h2 {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .what-you-get .section-sub {
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 17px;
+      margin-bottom: 48px;
+    }
+
+    .feature-list {
+      max-width: 600px;
+      margin: 0 auto;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 17px;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-check {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .feature-check svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--white);
+    }
+
+    .what-you-get .cta-wrap {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonials {
+      padding: 80px 0;
+    }
+
+    .testimonials h2 {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      padding: 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .testimonial-stars {
+      color: var(--warning);
+      font-size: 18px;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .testimonial-name {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 15px;
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* ========== FAQ SECTION ========== */
+    .faq {
+      background: var(--off-white);
+      padding: 80px 0;
+    }
+
+    .faq h2 {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .faq-list {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--dark);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .faq-question:hover {
+      color: var(--primary);
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      transition: transform 0.3s ease;
+      color: var(--text-light);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+    }
+
+    .faq-answer-inner {
+      padding: 0 24px 20px;
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* ========== FINAL CTA ========== */
+    .final-cta {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .final-cta p {
+      font-size: 17px;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .guarantee-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .proof-stats { gap: 32px; }
+      .proof-stat .number { font-size: 28px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .btn-primary { padding: 16px 36px; font-size: 16px; }
+      .hero { padding: 40px 0 24px; }
+      .section-spacing { padding: 60px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-cta { display: none; }
+      .proof-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== ANNOUNCEMENT BAR ====== -->
+  <div class="announcement-bar">
+    <span>FREE TRAINING:</span> Watch this video to discover how to [your promise here]
+  </div>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="nav">
+    <div class="container">
+      <a href="#" class="nav-logo">Your<em>Brand</em></a>
+      <a href="#cta" class="nav-cta">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Free Training</div>
+      <h1>How To <span>[Achieve Desired Result]</span> Without [Pain Point]</h1>
+      <p class="hero-sub">
+        Discover the exact step-by-step system that has helped over 10,000+ people
+        [achieve specific outcome] — even if you're starting from scratch.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== VIDEO ====== -->
+  <section class="video-section">
+    <div class="container">
+      <div class="video-wrapper">
+        <!-- OPTION 1: Placeholder (replace with embed) -->
+        <div class="video-placeholder" id="videoPlaceholder" onclick="loadVideo()">
+          <div class="play-button">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Click to play video</p>
+        </div>
+
+        <!-- OPTION 2: Direct embed (uncomment and add your video URL) -->
+        <!--
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+        </div>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA BELOW VIDEO ====== -->
+  <section class="cta-below-video" id="cta">
+    <div class="container">
+      <a href="#" class="btn-primary">Yes! I Want Access Now</a>
+      <p class="cta-subtext">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Secure checkout &bull; Instant access &bull; 30-day guarantee
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== SOCIAL PROOF BAR ====== -->
+  <section class="social-proof-bar">
+    <div class="container">
+      <div class="proof-stats">
+        <div class="proof-stat">
+          <div class="number">10,000+</div>
+          <div class="label">Students Enrolled</div>
+        </div>
+        <div class="proof-stat">
+          <div class="number">4.9/5</div>
+          <div class="label">Average Rating</div>
+        </div>
+        <div class="proof-stat">
+          <div class="number">50+</div>
+          <div class="label">Countries</div>
+        </div>
+        <div class="proof-stat">
+          <div class="number">97%</div>
+          <div class="label">Success Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== BENEFITS ====== -->
+  <section class="benefits">
+    <div class="container">
+      <h2>Why This Works</h2>
+      <p class="section-sub">Here's what makes this different from everything else you've tried.</p>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">&#9889;</div>
+          <h3>Fast Results</h3>
+          <p>See measurable progress within your first week, not months of waiting around.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">&#127919;</div>
+          <h3>Proven System</h3>
+          <p>Follow our battle-tested framework used by thousands of successful students.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">&#128640;</div>
+          <h3>Step-by-Step</h3>
+          <p>No guesswork. Every action is laid out for you in clear, simple steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== WHAT YOU GET ====== -->
+  <section class="what-you-get">
+    <div class="container">
+      <h2>Here's Everything You Get</h2>
+      <p class="section-sub">Everything you need to [achieve result], all in one place.</p>
+      <ul class="feature-list">
+        <li>
+          <span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Module 1:</strong> [Foundation topic] — Build your base from day one</span>
+        </li>
+        <li>
+          <span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Module 2:</strong> [Core strategy] — The framework that changes everything</span>
+        </li>
+        <li>
+          <span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Module 3:</strong> [Advanced tactic] — Scale and optimize your results</span>
+        </li>
+        <li>
+          <span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Bonus:</strong> Private community access — Get support and accountability</span>
+        </li>
+        <li>
+          <span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Bonus:</strong> Templates & swipe files — Copy and paste your way to results</span>
+        </li>
+        <li>
+          <span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Bonus:</strong> Weekly live Q&A calls — Get your questions answered directly</span>
+        </li>
+      </ul>
+      <div class="cta-wrap">
+        <a href="#cta" class="btn-secondary">Get Instant Access</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section class="testimonials">
+    <div class="container">
+      <h2>What Our Students Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"This completely changed my approach. Within 30 days I was seeing results I never thought possible. The step-by-step format made it so easy to follow."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SK</div>
+            <div>
+              <div class="testimonial-name">Sarah K.</div>
+              <div class="testimonial-role">Entrepreneur</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"I was skeptical at first, but the results speak for themselves. I've tried other programs and nothing comes close. This is the real deal."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MR</div>
+            <div>
+              <div class="testimonial-name">Mike R.</div>
+              <div class="testimonial-role">Business Owner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"Best investment I've made in my business this year. The community alone is worth 10x the price. Highly recommend to anyone serious about growth."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JL</div>
+            <div>
+              <div class="testimonial-name">Jessica L.</div>
+              <div class="testimonial-role">Freelancer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FAQ ====== -->
+  <section class="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Who is this for?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              This is perfect for anyone who wants to [achieve desired result], whether you're a complete beginner or have some experience. Our system is designed to work regardless of your starting point.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How long until I see results?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Most students start seeing initial results within the first 1-2 weeks. However, the most significant transformations typically happen within 30-60 days of consistent implementation.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is there a guarantee?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes! We offer a full 30-day money-back guarantee. If you're not completely satisfied with the program, simply reach out to our support team for a full refund. No questions asked.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do I need any prior experience?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Not at all. This program is designed for all levels. We start from the fundamentals and build up to advanced strategies. Everything is explained in simple, easy-to-understand language.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How is this delivered?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Everything is delivered online through our members-only platform. You'll get instant access to all video lessons, resources, templates, and the private community as soon as you enroll.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FINAL CTA ====== -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Ready To Get Started?</h2>
+      <p>Join thousands of others who have already transformed their [area]. Your future self will thank you.</p>
+      <a href="#" class="btn-primary">Start Now</a>
+      <div class="guarantee-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        30-Day Money-Back Guarantee
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">Support</a>
+      </div>
+      <p>&copy; 2026 YourBrand. All rights reserved.</p>
+      <p style="margin-top: 8px; font-size: 12px; opacity: 0.6;">
+        This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ====== JAVASCRIPT ====== -->
+  <script>
+    // FAQ Toggle
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isActive = item.classList.contains('active');
+
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+
+      // Open clicked (if it wasn't already open)
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    // Video loader — replace YOUR_VIDEO_ID with your actual video embed URL
+    function loadVideo() {
+      const placeholder = document.getElementById('videoPlaceholder');
+      const wrapper = placeholder.parentElement;
+
+      // Replace the placeholder with your video embed
+      // Uncomment ONE of the options below and add your video URL:
+
+      // OPTION A: YouTube
+      // wrapper.innerHTML = '<div class="video-embed"><iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>';
+
+      // OPTION B: Vimeo
+      // wrapper.innerHTML = '<div class="video-embed"><iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
+
+      // OPTION C: Wistia
+      // wrapper.innerHTML = '<div class="video-embed"><iframe src="https://fast.wistia.net/embed/iframe/YOUR_VIDEO_ID?autoPlay=true" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
+
+      // For now, show a message (remove this when you add your video)
+      placeholder.innerHTML = '<p style="color: white; font-size: 16px; padding: 40px;">Replace this with your video embed URL.<br><br>Edit the <code>loadVideo()</code> function in the HTML file<br>and uncomment your preferred video platform.</p>';
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
