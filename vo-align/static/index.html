@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>vo-align</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html, body { background: #0b0d10; }
+  .drop-active { border-color: #10b981 !important; background: rgba(16,185,129,0.05); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #2a2f36; border-radius: 4px; }
+</style>
+</head>
+<body class="text-zinc-200 min-h-screen">
+  <main class="max-w-3xl mx-auto px-6 py-10">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold tracking-tight text-white">vo-align</h1>
+      <p class="text-zinc-400 text-sm mt-1">
+        Align images to voiceover script lines and render an MP4.
+      </p>
+    </header>
+
+    <!-- Step 1: path -->
+    <section class="mb-6 rounded-xl border border-zinc-800 bg-zinc-900/40 p-5">
+      <h2 class="text-sm font-semibold text-zinc-300 uppercase tracking-wider mb-3">1. Project folder</h2>
+      <div id="drop" class="border-2 border-dashed border-zinc-700 rounded-lg p-8 text-center cursor-pointer hover:border-zinc-500 transition">
+        <p class="text-zinc-300">Drag a project folder here</p>
+        <p class="text-zinc-500 text-xs mt-1">or click to pick files</p>
+        <input id="folderInput" type="file" webkitdirectory directory multiple class="hidden" />
+      </div>
+      <div class="mt-3 flex gap-2">
+        <input id="pathInput" type="text" placeholder="or paste an absolute path: /Users/you/projects/ep01"
+               class="flex-1 bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm mono focus:outline-none focus:border-emerald-600" />
+        <button id="validateBtn" class="px-4 py-2 rounded bg-zinc-800 hover:bg-zinc-700 text-sm">Validate</button>
+      </div>
+      <p class="text-zinc-500 text-xs mt-2">
+        Expected: <span class="mono text-zinc-400">voiceover.mp3|wav</span>,
+        <span class="mono text-zinc-400">script.txt</span>,
+        <span class="mono text-zinc-400">images/001.png ...</span>
+      </p>
+    </section>
+
+    <!-- Step 2: validation -->
+    <section id="validationBox" class="mb-6 rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 hidden">
+      <h2 class="text-sm font-semibold text-zinc-300 uppercase tracking-wider mb-3">2. Validation</h2>
+      <div id="validationContent"></div>
+    </section>
+
+    <!-- Step 3: render -->
+    <section id="renderBox" class="mb-6 rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 hidden">
+      <h2 class="text-sm font-semibold text-zinc-300 uppercase tracking-wider mb-3">3. Render</h2>
+      <div class="flex items-center gap-3 mb-3">
+        <button id="renderBtn" class="px-5 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-medium disabled:opacity-50">
+          Render
+        </button>
+        <label class="text-xs text-zinc-400 flex items-center gap-1.5">
+          <input type="checkbox" id="forceTranscribe" class="accent-emerald-600" />
+          Force re-transcribe (ignore cache)
+        </label>
+      </div>
+      <div id="progressWrap" class="hidden">
+        <div class="w-full h-2 bg-zinc-800 rounded overflow-hidden">
+          <div id="progressBar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+        </div>
+        <p id="progressMsg" class="text-xs text-zinc-400 mt-2 mono"></p>
+        <pre id="progressLog" class="text-[10px] text-zinc-500 mono mt-2 max-h-32 overflow-y-auto"></pre>
+      </div>
+    </section>
+
+    <!-- Step 4: result -->
+    <section id="resultBox" class="mb-6 rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 hidden">
+      <h2 class="text-sm font-semibold text-zinc-300 uppercase tracking-wider mb-3">4. Output</h2>
+      <video id="videoPlayer" controls class="w-full rounded bg-black mb-3"></video>
+      <div class="flex gap-2">
+        <button id="revealBtn" class="px-4 py-2 rounded bg-zinc-800 hover:bg-zinc-700 text-sm">Reveal in folder</button>
+        <a id="downloadLink" class="px-4 py-2 rounded bg-zinc-800 hover:bg-zinc-700 text-sm" download>Download</a>
+      </div>
+    </section>
+
+    <!-- Errors -->
+    <section id="errorBox" class="mb-6 rounded-xl border border-red-800 bg-red-950/40 p-5 hidden">
+      <h2 class="text-sm font-semibold text-red-300 uppercase tracking-wider mb-2">Error</h2>
+      <pre id="errorContent" class="text-xs text-red-200 mono whitespace-pre-wrap"></pre>
+    </section>
+  </main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const drop = $("#drop");
+const folderInput = $("#folderInput");
+const pathInput = $("#pathInput");
+const validateBtn = $("#validateBtn");
+const renderBtn = $("#renderBtn");
+const forceTranscribe = $("#forceTranscribe");
+const validationBox = $("#validationBox");
+const validationContent = $("#validationContent");
+const renderBox = $("#renderBox");
+const resultBox = $("#resultBox");
+const errorBox = $("#errorBox");
+const errorContent = $("#errorContent");
+const progressWrap = $("#progressWrap");
+const progressBar = $("#progressBar");
+const progressMsg = $("#progressMsg");
+const progressLog = $("#progressLog");
+
+let currentPath = null;
+let currentJob = null;
+
+function showError(msg) {
+  errorContent.textContent = msg;
+  errorBox.classList.remove("hidden");
+}
+function clearError() {
+  errorBox.classList.add("hidden");
+}
+
+// --- Drop handling -----------------------------------------------------------
+// The browser doesn't give us the absolute path of a dropped folder (sandbox).
+// Strategy: if the user drops a folder, we read the relative path of the first
+// file via webkitRelativePath, and ask them to confirm/paste the absolute path.
+drop.addEventListener("click", () => folderInput.click());
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drop-active"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("drop-active"));
+drop.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  drop.classList.remove("drop-active");
+  const items = e.dataTransfer.items;
+  if (items && items[0] && items[0].webkitGetAsEntry) {
+    const entry = items[0].webkitGetAsEntry();
+    if (entry && entry.isDirectory) {
+      pathInput.value = pathInput.value || `(paste absolute path to '${entry.name}')`;
+      pathInput.focus();
+      pathInput.select();
+      return;
+    }
+  }
+  // Fallback via DataTransfer.files
+  const file = e.dataTransfer.files[0];
+  if (file && file.webkitRelativePath) {
+    const top = file.webkitRelativePath.split("/")[0];
+    pathInput.value = pathInput.value || `(paste absolute path to '${top}')`;
+    pathInput.focus();
+  }
+});
+
+folderInput.addEventListener("change", () => {
+  const files = folderInput.files;
+  if (!files || !files.length) return;
+  const top = files[0].webkitRelativePath.split("/")[0];
+  pathInput.value = pathInput.value || `(paste absolute path to '${top}')`;
+  pathInput.focus();
+});
+
+// --- Validate ---------------------------------------------------------------
+validateBtn.addEventListener("click", validate);
+pathInput.addEventListener("keydown", (e) => { if (e.key === "Enter") validate(); });
+
+async function validate() {
+  clearError();
+  const path = pathInput.value.trim();
+  if (!path || path.startsWith("(")) {
+    showError("Enter an absolute path to the project folder.");
+    return;
+  }
+  validateBtn.disabled = true;
+  validateBtn.textContent = "Validating...";
+  try {
+    const res = await fetch("/api/validate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ project_dir: path }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      showError(data.error || `HTTP ${res.status}`);
+      validationBox.classList.add("hidden");
+      renderBox.classList.add("hidden");
+      return;
+    }
+    currentPath = path;
+    renderValidation(data);
+    validationBox.classList.remove("hidden");
+    renderBox.classList.remove("hidden");
+    resultBox.classList.add("hidden");
+  } catch (e) {
+    showError(String(e));
+  } finally {
+    validateBtn.disabled = false;
+    validateBtn.textContent = "Validate";
+  }
+}
+
+function renderValidation(data) {
+  const s = data.summary;
+  const cached = data.transcript_cached;
+  const ffOk = data.ffmpeg_available;
+  const linesPreview = data.lines.slice(0, 5).map((l, i) => `<li class="truncate"><span class="text-zinc-500 mono">${String(i+1).padStart(2,'0')}.</span> ${escapeHtml(l)}</li>`).join("");
+  const more = data.lines.length > 5 ? `<li class="text-zinc-500 text-xs">\u2026 and ${data.lines.length - 5} more</li>` : "";
+  validationContent.innerHTML = `
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <div class="text-zinc-500">Path</div><div class="mono text-zinc-300 truncate">${escapeHtml(s.root)}</div>
+      <div class="text-zinc-500">Audio</div><div class="mono text-zinc-300">${escapeHtml(s.audio.split('/').pop())}</div>
+      <div class="text-zinc-500">Lines</div><div class="text-zinc-300">${s.line_count}</div>
+      <div class="text-zinc-500">Images</div><div class="text-zinc-300">${s.image_count}</div>
+      <div class="text-zinc-500">Transcript cache</div><div class="${cached ? 'text-emerald-400' : 'text-amber-400'}">${cached ? 'hit (instant rerun)' : 'miss (whisper will run)'}</div>
+      <div class="text-zinc-500">ffmpeg</div><div class="${ffOk ? 'text-emerald-400' : 'text-red-400'}">${ffOk ? 'available' : 'NOT FOUND'}</div>
+    </div>
+    <details class="mt-3">
+      <summary class="text-xs text-zinc-500 cursor-pointer hover:text-zinc-300">Script preview</summary>
+      <ul class="text-xs mt-2 space-y-0.5">${linesPreview}${more}</ul>
+    </details>
+  `;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// --- Render -----------------------------------------------------------------
+renderBtn.addEventListener("click", async () => {
+  clearError();
+  if (!currentPath) { showError("Validate a project first."); return; }
+  renderBtn.disabled = true;
+  progressWrap.classList.remove("hidden");
+  progressBar.style.width = "0%";
+  progressMsg.textContent = "Starting\u2026";
+  progressLog.textContent = "";
+  resultBox.classList.add("hidden");
+
+  try {
+    const res = await fetch("/api/render", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ project_dir: currentPath, force_transcribe: forceTranscribe.checked }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      showError(data.error || `HTTP ${res.status}`);
+      renderBtn.disabled = false;
+      return;
+    }
+    currentJob = data.job_id;
+    streamEvents(data.job_id);
+  } catch (e) {
+    showError(String(e));
+    renderBtn.disabled = false;
+  }
+});
+
+function streamEvents(jobId) {
+  const es = new EventSource(`/api/job/${jobId}/events`);
+  es.addEventListener("progress", (e) => {
+    const d = JSON.parse(e.data);
+    progressMsg.textContent = d.message || "";
+    if (typeof d.fraction === "number") {
+      progressBar.style.width = `${Math.round(d.fraction * 100)}%`;
+    }
+    appendLog(d.message || "");
+  });
+  es.addEventListener("status", (e) => {
+    const d = JSON.parse(e.data);
+    appendLog(`[${d.status}] ${d.message || ""}`);
+  });
+  es.addEventListener("done", async (e) => {
+    const d = JSON.parse(e.data);
+    progressBar.style.width = "100%";
+    progressMsg.textContent = "Done";
+    appendLog(`[done] ${d.output}`);
+    es.close();
+    renderBtn.disabled = false;
+    showResult(d.output);
+  });
+  es.addEventListener("error", (e) => {
+    try {
+      const d = JSON.parse(e.data);
+      showError(d.error + (d.traceback ? "\n\n" + d.traceback : ""));
+    } catch {
+      showError("Connection error or server crash");
+    }
+    es.close();
+    renderBtn.disabled = false;
+  });
+  es.addEventListener("close", () => es.close());
+}
+
+function appendLog(line) {
+  const now = new Date().toLocaleTimeString();
+  progressLog.textContent += `[${now}] ${line}\n`;
+  progressLog.scrollTop = progressLog.scrollHeight;
+}
+
+function showResult(outputPath) {
+  const url = `/api/video?path=${encodeURIComponent(outputPath)}`;
+  $("#videoPlayer").src = url;
+  $("#downloadLink").href = url;
+  resultBox.classList.remove("hidden");
+}
+
+$("#revealBtn").addEventListener("click", async () => {
+  if (!currentPath) return;
+  await fetch("/api/reveal", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ project_dir: currentPath }),
+  });
+});
+</script>
+</body>
+</html>
